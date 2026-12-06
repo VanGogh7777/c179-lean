@@ -1,11 +1,10 @@
 version: Pass B2
 project:
   name: Clock rigidity from finite unmarked arrivals on hyperbolic surfaces
-  description: For a fixed compact hyperbolic host and almost every pair of ports
-    sampled from the actual quotient area laws, complete anonymous window containment
-    forces equality on the nonnegative half-line of clocks of degree at most two with
-    positive derivatives there. The competitor window has length 26D in the orientable
-    case and 50D in general.
+  description: For a fixed compact hyperbolic host and almost every pair of ports sampled from the actual
+    quotient area laws, complete anonymous window containment forces equality on the nonnegative half-line
+    of clocks of degree at most two with positive derivatives there. The competitor window has length
+    26D in the orientable case and 50D in general.
   authors:
   - name: Mark Gladden
   responsible_maintainers:
@@ -26,12 +25,14 @@ sources:
   id: sha256:0bf8daf7007cce2588e3495f90230b4932a18ef2f7d1230069a23b426a8dcd83
   location: C179 Pass B2, Theorem 1, complete anonymous 26D and 50D windows
   relationship: formalizes
+  note: Section 9 describes the earlier, narrower proof packets accompanying the manuscript. The submitted
+    Lean declaration C179Clock.manuscript_headline separately proves Theorem 1’s quadratic-clock synchronization
+    claim for the stated 26D and 50D windows.
 status:
-  scope: For a fixed compact hyperbolic host and almost every pair of ports sampled
-    from the actual quotient area laws, complete anonymous window containment forces
-    equality on the nonnegative half-line of clocks of degree at most two with positive
-    derivatives there. The competitor window has length 26D in the orientable case
-    and 50D in general.
+  scope: For a fixed compact hyperbolic host and almost every pair of ports sampled from the actual
+    quotient area laws, complete anonymous window containment forces equality on the nonnegative half-line
+    of clocks of degree at most two with positive derivatives there. The competitor window has length
+    26D in the orientable case and 50D in general.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -45,17 +46,28 @@ status:
 automation:
   methods:
   - method: agent
-    framework: Codex
-  notes: Mark Gladden directed the research. Phaedrus and Codex assisted with the
-    Lean proofs and checks.
+    framework: Phaedrus (AbPh research and Lean workflow)
+    notes: Under Mark Gladden’s direction, the workflow used OpenAI models to develop and verify the
+      native proof and supply the checked printed-statement packet.
+  - method: agent
+    framework: OpenAI Codex (AbPh Lean and Auto Online Submission)
+    notes: Aligned the literal public statement and its bridge, prepared the venue package, and audited
+      the manuscript locators, model and provenance.
+  - method: proof-checker
+    framework: Lean 4.36.0 and NanoDa through Palomar Comparator
+    notes: Checked the exact staged proof and statement with stock and independently compiled Challenge
+      layouts.
+  notes: Mark Gladden directed the research and is responsible for this release.
 fidelity:
-  divergences: The diameter bound is expressed by its equivalent pointwise bound on
-    lifts. The selected theorem retains the two actual quotient area laws, later choice
-    of competitor and exact window widths. It establishes synchronization for the
-    printed windows.
+  divergences: The diameter bound is expressed by its equivalent pointwise bound on lifts. The selected
+    theorem retains the two actual quotient area laws, later choice of competitor and exact window widths.
+    It establishes synchronization for the printed windows.
 review:
-  status: manuscript and statement fidelity reviewed
-  notes: The native proof and the exact statement bridge were checked locally.
+  status: AI-assisted source-fidelity review and independent kernel checks
+  notes: AbPh Lean’s Codex review checked the adopted Theorem 1 against the selected native and literal
+    Lean statements. Auto Online Submission rechecked the printed window widths, degree and derivative
+    premises, almost-everywhere port scope and conclusion, and traced the integer and rational proof
+    dependencies. Lean and NanoDa independently checked the exact compared statement in both local layouts.
 alignment:
   namespace: C179Clock
   statements:
@@ -64,3 +76,14 @@ alignment:
     module: Solution
     status: proved
 acknowledgements: Mathlib community and Lean maintainers.
+related_formalizations:
+- id: https://github.com/VanGogh7777/c179-lean/blob/5eed192de1b2b5e0c485951a2ca5e8d51e044293/src/C179Fold/CompleteGate.lean
+  relationship: builds-on
+  note: Earlier integer-fold development cited in §9. C179FoldReview.ae_no_complete_gate gives the narrower
+    zero-offset integer obstruction. The selected theorem reuses the underlying no_complete_gate_fold
+    lemma through the affine gate, after reduction has forced a zero offset and an integer rate.
+- id: https://github.com/VanGogh7777/c179-lean/blob/5eed192de1b2b5e0c485951a2ca5e8d51e044293/src/C179Recovered/C179/RationalRate.lean
+  relationship: builds-on
+  note: Earlier rational-rate recurrence obstruction described in §9. The selected proof uses the chart
+    interface to this result inside C179F.rational_gate to eliminate nontrivial denominators and then
+    handle integer rates. This is one step of the new quadratic-clock proof.
