@@ -1,0 +1,66 @@
+version: Pass B2
+project:
+  name: Clock rigidity from finite unmarked arrivals on hyperbolic surfaces
+  description: For a fixed compact hyperbolic host and almost every pair of ports
+    sampled from the actual quotient area laws, complete anonymous window containment
+    forces equality on the nonnegative half-line of clocks of degree at most two with
+    positive derivatives there. The competitor window has length 26D in the orientable
+    case and 50D in general.
+  authors:
+  - name: Mark Gladden
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DG
+  msc2020:
+  - 53C22
+  - 57M50
+sources:
+- title: Clock rigidity from finite unmarked arrivals on hyperbolic surfaces
+  authors:
+  - name: Mark Gladden
+  type: paper
+  id: sha256:0bf8daf7007cce2588e3495f90230b4932a18ef2f7d1230069a23b426a8dcd83
+  location: C179 Pass B2, Theorem 1, complete anonymous 26D and 50D windows
+  relationship: formalizes
+status:
+  scope: For a fixed compact hyperbolic host and almost every pair of ports sampled
+    from the actual quotient area laws, complete anonymous window containment forces
+    equality on the nonnegative half-line of clocks of degree at most two with positive
+    derivatives there. The competitor window has length 26D in the orientable case
+    and 50D in general.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: C179Clock.manuscript_headline
+    file: src/Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+  notes: Mark Gladden directed the research. Phaedrus and Codex assisted with the
+    Lean proofs and checks.
+fidelity:
+  divergences: The diameter bound is expressed by its equivalent pointwise bound on
+    lifts. The selected theorem retains the two actual quotient area laws, later choice
+    of competitor and exact window widths. It establishes synchronization for the
+    printed windows.
+review:
+  status: manuscript and statement fidelity reviewed
+  notes: The native proof and the exact statement bridge were checked locally.
+alignment:
+  namespace: C179Clock
+  statements:
+  - source: C179 Pass B2, Theorem 1, complete anonymous 26D and 50D windows
+    lean: C179Clock.manuscript_headline
+    module: Solution
+    status: proved
+acknowledgements: Mathlib community and Lean maintainers.
