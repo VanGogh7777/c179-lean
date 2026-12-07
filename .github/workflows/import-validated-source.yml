@@ -20,8 +20,9 @@ jobs:
           git fetch --no-tags origin "$GITHUB_SHA"
           source_archive="$RUNNER_TEMP/validated-source.tar.gz"
           git show "$GITHUB_SHA:validated-source.tar.gz" > "$source_archive"
-          printf '%s  %s\n' '3428727c674a8d40304ae0a0618c3ac147298e108914524fb053dcf8fdaf6f48' "$source_archive" | sha256sum --check
+          printf '%s  %s\n' '339c3a2e3c3bf4e0936b96831dd7b2f0dd8dd22bfbac8d126da557a27f14e4a7' "$source_archive" | sha256sum --check
+          test "$(git rev-parse HEAD)" = a75456f144592903e5ee441219ce81a6a8262122
           tar -xzf "$source_archive"
-          git add --all
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated C179 proof source and manuscript'
+          git add -- geometry
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish validated C179 geometry supplement'
           git push origin HEAD:refs/heads/main
