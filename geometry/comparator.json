@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C179Geometry.clock_then_pointed_geometry",
+    "C179Geometry.proposition8",
+    "C179Geometry.presented_cover_converse",
+    "C179Geometry.two_sided_pointed_isometry"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

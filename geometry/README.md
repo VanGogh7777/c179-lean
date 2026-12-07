@@ -1,0 +1,9 @@
+# Clock synchronization and pointed geometry from finite hyperbolic arrival windows
+
+This Lean formalization covers *Clock rigidity from finite unmarked arrivals on hyperbolic surfaces*, Pass B2, Theorem 1, §8 and Appendix E.
+
+The main result `C179Geometry.clock_then_pointed_geometry` selects almost every host port pair under canonical product hyperbolic area before the competitor is chosen. Containment of the complete anonymous 26D orientable or 50D general guest clock window identifies the two clocks on the nonnegative half-line, given degree at most two and positive derivatives. On a separate physical prefix `[0, 171D]` or one band `[a, a + 344D]` with `a ≥ 0`, reported containment gives a pointed cover under the guest diameter bound. Complete reported equality on that window gives a pointed isometry under both diameter bounds.
+
+The package also includes Proposition 8’s calibrated one-sided cover, the converse for a specified deck-induced pointed cover, and the calibrated two-sided pointed isometry. The isometry preserves all quotient distances and the unordered port pair. The converse gives inclusion in the full host arrival set. These statements use exact physical records and the actual hyperbolic orbit quotient and chart-area model. [Pass B2, pp. 2, 8, 15–17](https://github.com/VanGogh7777/c179-lean/blob/a75456f144592903e5ee441219ce81a6a8262122/paper/c179_clock_rigidity_pass_b2.pdf)
+
+Mark Gladden authored the manuscript and directed the research. DOT, Phaedrus and AbPh Lean agents contributed to the Lean development and checks under his direction. The joined result builds on the [registered standalone clock theorem](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000067&version=1). See [formalization.yaml](formalization.yaml) for statement alignment and credits. The source and manuscript are distributed under [Apache-2.0](LICENSE).
